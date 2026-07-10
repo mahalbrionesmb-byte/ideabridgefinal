@@ -1,66 +1,67 @@
-// src/App.tsx
-
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
-import cloudflareLogo from "./assets/Cloudflare_Logo.svg";
-import honoLogo from "./assets/hono.svg";
 import "./App.css";
 
 function App() {
-	const [count, setCount] = useState(0);
-	const [name, setName] = useState("unknown");
+  return (
+    <div className="app">
 
-	return (
-		<>
-			<div>
-				<a href="https://vite.dev" target="_blank">
-					<img src={viteLogo} className="logo" alt="Vite logo" />
-				</a>
-				<a href="https://react.dev" target="_blank">
-					<img src={reactLogo} className="logo react" alt="React logo" />
-				</a>
-				<a href="https://hono.dev/" target="_blank">
-					<img src={honoLogo} className="logo cloudflare" alt="Hono logo" />
-				</a>
-				<a href="https://workers.cloudflare.com/" target="_blank">
-					<img
-						src={cloudflareLogo}
-						className="logo cloudflare"
-						alt="Cloudflare logo"
-					/>
-				</a>
-			</div>
-			<h1>Vite + React + Hono + Cloudflare</h1>
-			<div className="card">
-				<button
-					onClick={() => setCount((count) => count + 1)}
-					aria-label="increment"
-				>
-					count is {count}
-				</button>
-				<p>
-					Edit <code>src/App.tsx</code> and save to test HMR
-				</p>
-			</div>
-			<div className="card">
-				<button
-					onClick={() => {
-						fetch("/api/")
-							.then((res) => res.json() as Promise<{ name: string }>)
-							.then((data) => setName(data.name));
-					}}
-					aria-label="get name"
-				>
-					Name from API is: {name}
-				</button>
-				<p>
-					Edit <code>worker/index.ts</code> to change the name
-				</p>
-			</div>
-			<p className="read-the-docs">Click on the logos to learn more</p>
-		</>
-	);
+      <header className="hero">
+        <nav className="navbar">
+          <h2>IdeaBridge</h2>
+
+          <div className="menu">
+            <a href="#">Home</a>
+            <a href="#">Explore</a>
+            <a href="#">Submit Idea</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+          </div>
+        </nav>
+
+        <div className="hero-content">
+          <h1>
+            Connect Ideas.
+            <br />
+            Build the Future.
+          </h1>
+
+          <p>
+            IdeaBridge helps innovators safely share ideas,
+            collaborate with trusted partners,
+            and turn great concepts into reality.
+          </p>
+
+          <div className="buttons">
+            <button>Start Your Idea</button>
+            <button>Explore Ideas</button>
+          </div>
+        </div>
+      </header>
+
+      <section className="features">
+
+        <div className="card">
+          <h3>💡 Innovation</h3>
+          <p>Create and organize your ideas securely.</p>
+        </div>
+
+        <div className="card">
+          <h3>🤝 Collaboration</h3>
+          <p>Work with verified innovators and investors.</p>
+        </div>
+
+        <div className="card">
+          <h3>🔒 Protection</h3>
+          <p>Your ideas stay protected with privacy-first tools.</p>
+        </div>
+
+      </section>
+
+      <footer>
+        © 2026 IdeaBridge • Built with React + Cloudflare
+      </footer>
+
+    </div>
+  );
 }
 
 export default App;
