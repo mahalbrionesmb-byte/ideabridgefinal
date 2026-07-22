@@ -1,4 +1,5 @@
 import "./App.css";
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   return (
@@ -60,6 +61,7 @@ function App() {
         © 2026 IdeaBridge • Built with React + Cloudflare
       </footer>
 
+      <Analytics />
     </div>
   );
 }
